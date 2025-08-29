@@ -251,6 +251,7 @@ http:
         accessControlAllowOriginListRegex:
           - foobar
           - foobar
+        accessControlAllowPrivateNetwork: true
         accessControlExposeHeaders:
           - foobar
           - foobar

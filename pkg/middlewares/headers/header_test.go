@@ -221,6 +221,30 @@ func TestNewHeader_CORSPreflights(t *testing.T) {
 				"Access-Control-Allow-Headers": {"origin,X-Forwarded-For"},
 			},
 		},
+		{
+			// https://wicg.github.io/private-network-access/
+			desc: "Allows Private Network Access",
+			cfg: dynamic.Headers{
+				AccessControlAllowMethods:        []string{"GET", "OPTIONS", "PUT"},
+				AccessControlAllowOriginList:     []string{"*"},
+				AccessControlAllowHeaders:        []string{"origin", "X-Forwarded-For"},
+				AccessControlMaxAge:              600,
+				AccessControlAllowPrivateNetwork: true,
+			},
+			requestHeaders: map[string][]string{
+				"Access-Control-Request-Method":          {"GET", "OPTIONS"},
+				"Origin":                                 {"https://foo.bar.org"},
+				"Access-Control-Request-Private-Network": {"true"},
+			},
+			expected: map[string][]string{
+				"Content-Length":                       {"0"},
+				"Access-Control-Allow-Origin":          {"*"},
+				"Access-Control-Max-Age":               {"600"},
+				"Access-Control-Allow-Methods":         {"GET,OPTIONS,PUT"},
+				"Access-Control-Allow-Headers":         {"origin,X-Forwarded-For"},
+				"Access-Control-Allow-Private-Network": {"true"},
+			},
+		},
 	}
 
 	emptyHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})

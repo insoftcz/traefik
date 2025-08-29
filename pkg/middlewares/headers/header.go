@@ -153,6 +153,10 @@ func (s *Header) processCorsHeaders(rw http.ResponseWriter, req *http.Request) b
 			rw.Header().Set("Access-Control-Allow-Credentials", "true")
 		}
 
+		if s.headers.AccessControlAllowPrivateNetwork && req.Header.Get("Access-Control-Request-Private-Network") == "true" {
+			rw.Header().Set("Access-Control-Allow-Private-Network", "true")
+		}
+
 		allowHeaders := strings.Join(s.headers.AccessControlAllowHeaders, ",")
 		if allowHeaders != "" {
 			rw.Header().Set("Access-Control-Allow-Headers", allowHeaders)

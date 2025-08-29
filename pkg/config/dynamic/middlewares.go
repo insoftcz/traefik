@@ -312,6 +312,8 @@ type Headers struct {
 	AccessControlAllowOriginList []string `json:"accessControlAllowOriginList,omitempty" toml:"accessControlAllowOriginList,omitempty" yaml:"accessControlAllowOriginList,omitempty"`
 	// AccessControlAllowOriginListRegex is a list of allowable origins written following the Regular Expression syntax (https://golang.org/pkg/regexp/).
 	AccessControlAllowOriginListRegex []string `json:"accessControlAllowOriginListRegex,omitempty" toml:"accessControlAllowOriginListRegex,omitempty" yaml:"accessControlAllowOriginListRegex,omitempty"`
+	// AccessControlAllowPrivateNetwork defines whether cross-origin request can target private network servers
+	AccessControlAllowPrivateNetwork bool `json:"accessControlAllowPrivateNetwork,omitempty" toml:"accessControlAllowPrivateNetwork,omitempty" yaml:"accessControlAllowPrivateNetwork,omitempty"`
 	// AccessControlExposeHeaders defines the Access-Control-Expose-Headers values sent in preflight response.
 	AccessControlExposeHeaders []string `json:"accessControlExposeHeaders,omitempty" toml:"accessControlExposeHeaders,omitempty" yaml:"accessControlExposeHeaders,omitempty" export:"true"`
 	// AccessControlMaxAge defines the time that a preflight request may be cached.
@@ -392,7 +394,8 @@ func (h *Headers) HasCorsHeadersDefined() bool {
 		len(h.AccessControlAllowOriginListRegex) != 0 ||
 		len(h.AccessControlExposeHeaders) != 0 ||
 		h.AccessControlMaxAge != 0 ||
-		h.AddVaryHeader)
+		h.AddVaryHeader ||
+		h.AccessControlAllowPrivateNetwork)
 }
 
 // HasSecureHeadersDefined checks to see if any of the secure header elements have been set.

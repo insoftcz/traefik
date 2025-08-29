@@ -214,6 +214,7 @@
         accessControlAllowMethods = ["foobar", "foobar"]
         accessControlAllowOriginList = ["foobar", "foobar"]
         accessControlAllowOriginListRegex = ["foobar", "foobar"]
+        accessControlAllowPrivateNetwork = true
         accessControlExposeHeaders = ["foobar", "foobar"]
         accessControlMaxAge = 42
         addVaryHeader = true

@@ -75,6 +75,7 @@ THIS FILE MUST NOT BE EDITED BY HAND
 | `traefik/http/middlewares/Middleware12/headers/accessControlAllowOriginList/1` | `foobar` |
 | `traefik/http/middlewares/Middleware12/headers/accessControlAllowOriginListRegex/0` | `foobar` |
 | `traefik/http/middlewares/Middleware12/headers/accessControlAllowOriginListRegex/1` | `foobar` |
+| `traefik/http/middlewares/Middleware12/headers/accessControlAllowPrivateNetwork` | `true` |
 | `traefik/http/middlewares/Middleware12/headers/accessControlExposeHeaders/0` | `foobar` |
 | `traefik/http/middlewares/Middleware12/headers/accessControlExposeHeaders/1` | `foobar` |
 | `traefik/http/middlewares/Middleware12/headers/accessControlMaxAge` | `42` |

@@ -57,6 +57,7 @@
 - "traefik.http.middlewares.middleware12.headers.accesscontrolallowmethods=foobar, foobar"
 - "traefik.http.middlewares.middleware12.headers.accesscontrolalloworiginlist=foobar, foobar"
 - "traefik.http.middlewares.middleware12.headers.accesscontrolalloworiginlistregex=foobar, foobar"
+- "traefik.http.middlewares.middleware12.headers.accesscontrolallowprivatenetwork=true"
 - "traefik.http.middlewares.middleware12.headers.accesscontrolexposeheaders=foobar, foobar"
 - "traefik.http.middlewares.middleware12.headers.accesscontrolmaxage=42"
 - "traefik.http.middlewares.middleware12.headers.addvaryheader=true"
